@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>StockPilot AI · runs in your browser</title>
+<meta name="description" content="StockPilot AI: deterministic, budget-aware inventory replenishment prototype, running entirely in the browser with stlite.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.13.0/build/stlite.css">
+<style>
+ body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+ .sp-note{background:#1C2430;color:#E6E9EE;font-size:13px;line-height:1.45;padding:8px 14px}
+ .sp-note a{color:#8AA8FF}
+</style>
+</head>
+<body>
+<div class="sp-note">Runs the project's actual Streamlit code in your browser (Python via WebAssembly). The first load downloads the runtime and can take 20–60 s. The built-in dataset is synthetic; nothing you upload leaves this tab. <a href="https://github.com/Karmanya-Singh30/StockPilot-AI">Source code</a></div>
+<div id="root"></div>
+<script type="module">
+import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.13.0/build/stlite.js";
+mount({
+  requirements: ["plotly"],
+  entrypoint: "app.py",
+  files: {"agents/__init__.py": {"url": "./agents/__init__.py"}, "agents/critic.py": {"url": "./agents/critic.py"}, "agents/inventory_analyst.py": {"url": "./agents/inventory_analyst.py"}, "agents/planner.py": {"url": "./agents/planner.py"}, "agents/replenishment.py": {"url": "./agents/replenishment.py"}, "app.py": {"url": "./app.py"}, "data/__init__.py": {"url": "./data/__init__.py"}, "data/sample_inventory.csv": {"url": "./data/sample_inventory.csv"}, "data/synthetic_data.py": {"url": "./data/synthetic_data.py"}, "orchestration/__init__.py": {"url": "./orchestration/__init__.py"}, "orchestration/workflow.py": {"url": "./orchestration/workflow.py"}, "utils/__init__.py": {"url": "./utils/__init__.py"}, "utils/calculations.py": {"url": "./utils/calculations.py"}, "utils/config.py": {"url": "./utils/config.py"}, "utils/validation.py": {"url": "./utils/validation.py"}},
+  streamlitConfig: {"theme.base": "light", "theme.primaryColor": "#1F4FD1", "theme.backgroundColor": "#F7F8F6", "theme.secondaryBackgroundColor": "#ECEEEB", "theme.textColor": "#1C2430", "client.toolbarMode": "minimal"}
+}, document.getElementById("root"));
+</script>
+</body>
+</html>
