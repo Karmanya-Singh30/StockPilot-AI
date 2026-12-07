@@ -16,8 +16,9 @@ step, from risk levels to the full agent execution trace.
 The agents are **deterministic and rule-based**, so every recommendation can be traced back to a
 formula. There is no black box between the data and the decision.
 
-<!-- TODO: add once deployed -->
-**Live demo:** coming soon · **Code:** https://github.com/Karmanya-Singh30/StockPilot-AI
+**Live app (runs in your browser):** https://karmanya-singh30.github.io/StockPilot-AI/ · **Code:** https://github.com/Karmanya-Singh30/StockPilot-AI
+
+The live app is this repository's Streamlit code running client-side with [stlite](https://github.com/whitphx/stlite) (Python compiled to WebAssembly), served from the `gh-pages` branch. The first load downloads the runtime and takes about 20–60 seconds.
 
 ![StockPilot AI command center after a run](docs/screenshots/stock_health.png)
 
